@@ -1,0 +1,11 @@
+C:\Users\stud.R213-02\Documents\11ОП Урбанская\Гороскоп\bin\Debug\Гороскоп.exe.config
+C:\Users\stud.R213-02\Documents\11ОП Урбанская\Гороскоп\bin\Debug\Гороскоп.exe
+C:\Users\stud.R213-02\Documents\11ОП Урбанская\Гороскоп\bin\Debug\Гороскоп.pdb
+C:\Users\stud.R213-02\Documents\11ОП Урбанская\Гороскоп\obj\Debug\Гороскоп.csproj.AssemblyReference.cache
+C:\Users\stud.R213-02\Documents\11ОП Урбанская\Гороскоп\obj\Debug\Гороскоп.csproj.SuggestedBindingRedirects.cache
+C:\Users\stud.R213-02\Documents\11ОП Урбанская\Гороскоп\obj\Debug\Гороскоп.Properties.Resources.resources
+C:\Users\stud.R213-02\Documents\11ОП Урбанская\Гороскоп\obj\Debug\Гороскоп.csproj.GenerateResource.cache
+C:\Users\stud.R213-02\Documents\11ОП Урбанская\Гороскоп\obj\Debug\Гороскоп.csproj.CoreCompileInputs.cache
+C:\Users\stud.R213-02\Documents\11ОП Урбанская\Гороскоп\obj\Debug\Гороскоп.exe
+C:\Users\stud.R213-02\Documents\11ОП Урбанская\Гороскоп\obj\Debug\Гороскоп.pdb
+C:\Users\stud.R213-02\Documents\11ОП Урбанская\Гороскоп\obj\Debug\Гороскоп.Grafic.resources
