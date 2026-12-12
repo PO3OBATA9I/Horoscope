@@ -9,3 +9,14 @@ C:\Users\stud.R213-02\Documents\11ОП Урбанская\Гороскоп\obj\D
 C:\Users\stud.R213-02\Documents\11ОП Урбанская\Гороскоп\obj\Debug\Гороскоп.exe
 C:\Users\stud.R213-02\Documents\11ОП Урбанская\Гороскоп\obj\Debug\Гороскоп.pdb
 C:\Users\stud.R213-02\Documents\11ОП Урбанская\Гороскоп\obj\Debug\Гороскоп.Grafic.resources
+C:\Users\Adminsha\Desktop\МДК 02.01 Программисты 1 курс\Разработки\Horoscope\bin\Debug\Гороскоп.exe.config
+C:\Users\Adminsha\Desktop\МДК 02.01 Программисты 1 курс\Разработки\Horoscope\bin\Debug\Гороскоп.exe
+C:\Users\Adminsha\Desktop\МДК 02.01 Программисты 1 курс\Разработки\Horoscope\bin\Debug\Гороскоп.pdb
+C:\Users\Adminsha\Desktop\МДК 02.01 Программисты 1 курс\Разработки\Horoscope\obj\Debug\Гороскоп.csproj.AssemblyReference.cache
+C:\Users\Adminsha\Desktop\МДК 02.01 Программисты 1 курс\Разработки\Horoscope\obj\Debug\Гороскоп.exe.config
+C:\Users\Adminsha\Desktop\МДК 02.01 Программисты 1 курс\Разработки\Horoscope\obj\Debug\Гороскоп.Grafic.resources
+C:\Users\Adminsha\Desktop\МДК 02.01 Программисты 1 курс\Разработки\Horoscope\obj\Debug\Гороскоп.Properties.Resources.resources
+C:\Users\Adminsha\Desktop\МДК 02.01 Программисты 1 курс\Разработки\Horoscope\obj\Debug\Гороскоп.csproj.GenerateResource.cache
+C:\Users\Adminsha\Desktop\МДК 02.01 Программисты 1 курс\Разработки\Horoscope\obj\Debug\Гороскоп.csproj.CoreCompileInputs.cache
+C:\Users\Adminsha\Desktop\МДК 02.01 Программисты 1 курс\Разработки\Horoscope\obj\Debug\Гороскоп.exe
+C:\Users\Adminsha\Desktop\МДК 02.01 Программисты 1 курс\Разработки\Horoscope\obj\Debug\Гороскоп.pdb

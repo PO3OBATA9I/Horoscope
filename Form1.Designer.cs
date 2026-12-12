@@ -38,17 +38,23 @@
             this.datenow = new System.Windows.Forms.TextBox();
             this.label2 = new System.Windows.Forms.Label();
             this.dateTimePicker1 = new System.Windows.Forms.DateTimePicker();
-            this.label3 = new System.Windows.Forms.Label();
             this.btn_Calculate = new System.Windows.Forms.Button();
             this.ZodiacImage = new System.Windows.Forms.PictureBox();
             this.label4 = new System.Windows.Forms.Label();
             this.NumerologyImage = new System.Windows.Forms.PictureBox();
             this.label5 = new System.Windows.Forms.Label();
+            this.ChineseZodiacImage = new System.Windows.Forms.PictureBox();
+            this.label6 = new System.Windows.Forms.Label();
+            this.ElementImage = new System.Windows.Forms.PictureBox();
+            this.label7 = new System.Windows.Forms.Label();
+            this.label3 = new System.Windows.Forms.Label();
             this.richTextBox1.SuspendLayout();
             this.ас.SuspendLayout();
             this.tabPage2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.ZodiacImage)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.NumerologyImage)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.ChineseZodiacImage)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.ElementImage)).BeginInit();
             this.SuspendLayout();
             // 
             // richTextBox1
@@ -117,7 +123,7 @@
             this.label1.BackColor = System.Drawing.Color.Transparent;
             this.label1.Font = new System.Drawing.Font("Impact", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.label1.ForeColor = System.Drawing.Color.Moccasin;
-            this.label1.Location = new System.Drawing.Point(15, 9);
+            this.label1.Location = new System.Drawing.Point(15, 12);
             this.label1.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(224, 26);
@@ -127,9 +133,10 @@
             // 
             // datenow
             // 
-            this.datenow.Location = new System.Drawing.Point(15, 41);
+            this.datenow.Location = new System.Drawing.Point(19, 48);
             this.datenow.Margin = new System.Windows.Forms.Padding(6);
             this.datenow.Name = "datenow";
+            this.datenow.ReadOnly = true;
             this.datenow.Size = new System.Drawing.Size(224, 34);
             this.datenow.TabIndex = 2;
             // 
@@ -139,7 +146,7 @@
             this.label2.BackColor = System.Drawing.Color.Transparent;
             this.label2.Font = new System.Drawing.Font("Impact", 14.25F);
             this.label2.ForeColor = System.Drawing.Color.Moccasin;
-            this.label2.Location = new System.Drawing.Point(237, 106);
+            this.label2.Location = new System.Drawing.Point(622, 12);
             this.label2.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(231, 23);
@@ -148,24 +155,11 @@
             // 
             // dateTimePicker1
             // 
-            this.dateTimePicker1.Location = new System.Drawing.Point(225, 139);
+            this.dateTimePicker1.Location = new System.Drawing.Point(610, 45);
             this.dateTimePicker1.Margin = new System.Windows.Forms.Padding(6);
             this.dateTimePicker1.Name = "dateTimePicker1";
             this.dateTimePicker1.Size = new System.Drawing.Size(257, 34);
             this.dateTimePicker1.TabIndex = 4;
-            // 
-            // label3
-            // 
-            this.label3.AutoSize = true;
-            this.label3.BackColor = System.Drawing.Color.Transparent;
-            this.label3.Font = new System.Drawing.Font("Impact", 14.25F);
-            this.label3.ForeColor = System.Drawing.Color.Moccasin;
-            this.label3.Location = new System.Drawing.Point(436, 7);
-            this.label3.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(417, 23);
-            this.label3.TabIndex = 5;
-            this.label3.Text = "Выберите дату для нумерологического расчёта:";
             // 
             // btn_Calculate
             // 
@@ -184,6 +178,7 @@
             // 
             this.ZodiacImage.BackColor = System.Drawing.Color.White;
             this.ZodiacImage.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
+            this.ZodiacImage.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.ZodiacImage.Location = new System.Drawing.Point(542, 209);
             this.ZodiacImage.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.ZodiacImage.Name = "ZodiacImage";
@@ -209,7 +204,8 @@
             // 
             this.NumerologyImage.BackColor = System.Drawing.Color.White;
             this.NumerologyImage.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
-            this.NumerologyImage.Location = new System.Drawing.Point(716, 209);
+            this.NumerologyImage.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.NumerologyImage.Location = new System.Drawing.Point(733, 209);
             this.NumerologyImage.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.NumerologyImage.Name = "NumerologyImage";
             this.NumerologyImage.Size = new System.Drawing.Size(120, 120);
@@ -230,6 +226,71 @@
             this.label5.TabIndex = 10;
             this.label5.Text = "Персональное число";
             // 
+            // ChineseZodiacImage
+            // 
+            this.ChineseZodiacImage.BackColor = System.Drawing.Color.White;
+            this.ChineseZodiacImage.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
+            this.ChineseZodiacImage.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.ChineseZodiacImage.Location = new System.Drawing.Point(544, 388);
+            this.ChineseZodiacImage.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.ChineseZodiacImage.Name = "ChineseZodiacImage";
+            this.ChineseZodiacImage.Size = new System.Drawing.Size(120, 120);
+            this.ChineseZodiacImage.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.ChineseZodiacImage.TabIndex = 11;
+            this.ChineseZodiacImage.TabStop = false;
+            // 
+            // label6
+            // 
+            this.label6.AutoSize = true;
+            this.label6.BackColor = System.Drawing.Color.Transparent;
+            this.label6.Font = new System.Drawing.Font("Impact", 14.25F);
+            this.label6.ForeColor = System.Drawing.Color.Moccasin;
+            this.label6.Location = new System.Drawing.Point(506, 504);
+            this.label6.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            this.label6.Name = "label6";
+            this.label6.Size = new System.Drawing.Size(184, 23);
+            this.label6.TabIndex = 12;
+            this.label6.Text = "Восточное животное";
+            // 
+            // ElementImage
+            // 
+            this.ElementImage.BackColor = System.Drawing.Color.White;
+            this.ElementImage.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
+            this.ElementImage.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.ElementImage.Location = new System.Drawing.Point(733, 382);
+            this.ElementImage.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.ElementImage.Name = "ElementImage";
+            this.ElementImage.Size = new System.Drawing.Size(120, 120);
+            this.ElementImage.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.ElementImage.TabIndex = 13;
+            this.ElementImage.TabStop = false;
+            // 
+            // label7
+            // 
+            this.label7.AutoSize = true;
+            this.label7.BackColor = System.Drawing.Color.Transparent;
+            this.label7.Font = new System.Drawing.Font("Impact", 14.25F);
+            this.label7.ForeColor = System.Drawing.Color.Moccasin;
+            this.label7.Location = new System.Drawing.Point(1146, 416);
+            this.label7.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(68, 23);
+            this.label7.TabIndex = 14;
+            this.label7.Text = "Стихия";
+            // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.BackColor = System.Drawing.Color.Transparent;
+            this.label3.Font = new System.Drawing.Font("Impact", 14.25F);
+            this.label3.ForeColor = System.Drawing.Color.Moccasin;
+            this.label3.Location = new System.Drawing.Point(761, 504);
+            this.label3.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(68, 23);
+            this.label3.TabIndex = 15;
+            this.label3.Text = "Стихия";
+            // 
             // Grafic
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 26F);
@@ -238,12 +299,16 @@
             this.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("$this.BackgroundImage")));
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.ClientSize = new System.Drawing.Size(894, 598);
+            this.Controls.Add(this.label3);
+            this.Controls.Add(this.label7);
+            this.Controls.Add(this.ElementImage);
+            this.Controls.Add(this.label6);
+            this.Controls.Add(this.ChineseZodiacImage);
             this.Controls.Add(this.label5);
             this.Controls.Add(this.NumerologyImage);
             this.Controls.Add(this.label4);
             this.Controls.Add(this.ZodiacImage);
             this.Controls.Add(this.btn_Calculate);
-            this.Controls.Add(this.label3);
             this.Controls.Add(this.dateTimePicker1);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.datenow);
@@ -252,6 +317,8 @@
             this.Font = new System.Drawing.Font("Comic Sans MS", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Margin = new System.Windows.Forms.Padding(6);
+            this.MaximumSize = new System.Drawing.Size(910, 637);
+            this.MinimumSize = new System.Drawing.Size(910, 637);
             this.Name = "Grafic";
             this.Text = "Гороскоп";
             this.Load += new System.EventHandler(this.Grafic_Load);
@@ -262,6 +329,8 @@
             this.tabPage2.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.ZodiacImage)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.NumerologyImage)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.ChineseZodiacImage)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.ElementImage)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -276,7 +345,6 @@
         private System.Windows.Forms.TextBox datenow;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.DateTimePicker dateTimePicker1;
-        private System.Windows.Forms.Label label3;
         private System.Windows.Forms.PictureBox ZodiacImage;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Button btn_Calculate;
@@ -284,6 +352,11 @@
         private System.Windows.Forms.TextBox rtbZodiac;
         private System.Windows.Forms.PictureBox NumerologyImage;
         private System.Windows.Forms.Label label5;
+        private System.Windows.Forms.PictureBox ChineseZodiacImage;
+        private System.Windows.Forms.Label label6;
+        private System.Windows.Forms.PictureBox ElementImage;
+        private System.Windows.Forms.Label label7;
+        private System.Windows.Forms.Label label3;
     }
 }
 

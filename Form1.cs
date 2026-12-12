@@ -31,7 +31,7 @@ namespace Гороскоп
 
             if (birthDate > today)
             {
-                MessageBox.Show("Дата рождения не может быть в будущем!");
+                MessageBox.Show("Дата рождения не может быть в будущем!","Предупреждение",MessageBoxButtons.OK,MessageBoxIcon.Warning);
                 return;
             }
 
@@ -90,25 +90,35 @@ namespace Гороскоп
             rtbInfo.AppendText($"{birthdayText}\r\n");
 
             rtbZodiac.Clear();
+
+            // --- 1. ЗНАК ЗОДИАКА ---
             rtbZodiac.AppendText($"Знак зодиака: {zodiacSign}\r\n");
-            rtbZodiac.AppendText($"Описание: {zodiacDescription}\n");
+            rtbZodiac.AppendText($"Описание: {zodiacDescription}\r\n\r\n");
 
-            // --- НОВЫЙ БЛОК НУМЕРОЛОГИИ ---
-            rtbZodiac.AppendText("=============================\n");
-            rtbZodiac.AppendText("НУМЕРОЛОГИЧЕСКИЙ РАСЧЁТ\n");
-            rtbZodiac.AppendText("=============================\n");
+            // --- 2. НУМЕРОЛОГИЯ ---
+            rtbZodiac.AppendText("=============================\r\n");
+            rtbZodiac.AppendText("НУМЕРОЛОГИЧЕСКИЙ РАСЧЁТ\r\n");
+            rtbZodiac.AppendText("=============================\r\n");
 
-            // 1. Получаем число
             int lifePathNumber = GetNumerologyNumber(birthDate);
-
-            // 2. Получаем описание
             string numerologyDesc = GetNumerologyDescription(lifePathNumber);
-
             SetNumerologyImage(lifePathNumber);
 
-            // 3. Выводим на экран
-            rtbZodiac.AppendText($"Ваше персональное число: {lifePathNumber}\n");
-            rtbZodiac.AppendText($"Значение: {numerologyDesc}\n");
+            rtbZodiac.AppendText($"Ваше персональное число: {lifePathNumber}\r\n");
+            rtbZodiac.AppendText($"Значение: {numerologyDesc}\r\n\r\n");
+
+            // --- 3. ВОСТОЧНЫЙ ГОРОСКОП (животное + стихия) ---
+            string chineseZodiac = GetChineseZodiac(birthDate.Year);
+            SetChineseZodiacImage(chineseZodiac);
+
+            string element = GetElement(birthDate.Year);
+            SetElementImage(element);
+
+            rtbZodiac.AppendText("=============================\r\n");
+            rtbZodiac.AppendText("ВОСТОЧНЫЙ ГОРОСКОП\r\n");
+            rtbZodiac.AppendText("=============================\r\n");
+            rtbZodiac.AppendText($"Животное: {chineseZodiac}\r\n");
+            rtbZodiac.AppendText($"Стихия: {element}\r\n");
         }
 
         // --- ВСПОМОГАТЕЛЬНЫЕ МЕТОДЫ ---
@@ -152,22 +162,45 @@ namespace Гороскоп
             }
         }
 
+        private string GetChineseZodiac(int year)
+        {
+            int index = (year - 4) % 12;
+            if (index < 0) index += 12;
+
+            switch (index)
+            {
+                case 0: return "Крыса";
+                case 1: return "Бык";
+                case 2: return "Тигр";
+                case 3: return "Кролик";
+                case 4: return "Дракон";
+                case 5: return "Змея";
+                case 6: return "Лошадь";
+                case 7: return "Коза";
+                case 8: return "Обезьяна";
+                case 9: return "Петух";
+                case 10: return "Собака";
+                case 11: return "Свинья";
+                default: return "";
+            }
+        }
+
         private void SetZodiacImage(string sign)
         {
             switch (sign)
             {
-                case "Овен": ZodiacImage.Image = Image.FromFile(@"C:\Users\stud.R213-02\Documents\11ОП Урбанская\Гороскоп\Properties\Photos\Овен.jpg"); break;
-                case "Козерог": ZodiacImage.Image = Image.FromFile(@"C:\Users\stud.R213-02\Documents\11ОП Урбанская\Гороскоп\Properties\Photos\Козерог.jpg"); break;
-                case "Водолей": ZodiacImage.Image = Image.FromFile(@"C:\Users\stud.R213-02\Documents\11ОП Урбанская\Гороскоп\Properties\Photos\Водолей.jpg"); break;
-                case "Рыбы": ZodiacImage.Image = Image.FromFile(@"C:\Users\stud.R213-02\Documents\11ОП Урбанская\Гороскоп\Properties\Photos\Рыбы.jpg"); break;
-                case "Весы": ZodiacImage.Image = Image.FromFile(@"C:\Users\stud.R213-02\Documents\11ОП Урбанская\Гороскоп\Properties\Photos\Весы.jpg"); break;
-                case "Лев": ZodiacImage.Image = Image.FromFile(@"C:\Users\stud.R213-02\Documents\11ОП Урбанская\Гороскоп\Properties\Photos\Лев.jpg"); break;
-                case "Скорпион": ZodiacImage.Image = Image.FromFile(@"C:\Users\stud.R213-02\Documents\11ОП Урбанская\Гороскоп\Properties\Photos\Скорпион.jpg"); break;
-                case "Дева": ZodiacImage.Image = Image.FromFile(@"C:\Users\stud.R213-02\Documents\11ОП Урбанская\Гороскоп\Properties\Photos\Дева.jpg"); break;
-                case "Близнецы": ZodiacImage.Image = Image.FromFile(@"C:\Users\stud.R213-02\Documents\11ОП Урбанская\Гороскоп\Properties\Photos\Близнецы.jpg"); break;
-                case "Телец": ZodiacImage.Image = Image.FromFile(@"C:\Users\stud.R213-02\Documents\11ОП Урбанская\Гороскоп\Properties\Photos\Телец.jpg"); break;
-                case "Рак": ZodiacImage.Image = Image.FromFile(@"C:\Users\stud.R213-02\Documents\11ОП Урбанская\Гороскоп\Properties\Photos\Рак.jpg"); break;
-                case "Стрелец": ZodiacImage.Image = Image.FromFile(@"C:\Users\stud.R213-02\Documents\11ОП Урбанская\Гороскоп\Properties\Photos\Стрелец.jpg"); break;
+                case "Овен": ZodiacImage.Image = Properties.Resources.Овен; break;
+                case "Козерог": ZodiacImage.Image = Properties.Resources.Козерог; break;
+                case "Водолей": ZodiacImage.Image = Properties.Resources.Водолей; break;
+                case "Рыбы": ZodiacImage.Image = Properties.Resources.Рыбы; break;
+                case "Весы": ZodiacImage.Image = Properties.Resources.Весы; break;
+                case "Лев": ZodiacImage.Image = Properties.Resources.Лев; break;
+                case "Скорпион": ZodiacImage.Image = Properties.Resources.Скорпион; break;
+                case "Дева": ZodiacImage.Image = Properties.Resources.Дева; break;
+                case "Близнецы": ZodiacImage.Image = Properties.Resources.Близнецы; break;
+                case "Телец": ZodiacImage.Image = Properties.Resources.Телец; break;
+                case "Рак": ZodiacImage.Image = Properties.Resources.Рак; break;
+                case "Стрелец": ZodiacImage.Image = Properties.Resources.Стрелец; break;
                 default: ZodiacImage.Image = null; break;
             }
         }
@@ -215,20 +248,64 @@ namespace Гороскоп
                 default: return "";
             }
         }
-private void SetNumerologyImage(int number)
+        private void SetChineseZodiacImage(string animal)
+        {
+            switch (animal)
+            {
+                case "Крыса": ChineseZodiacImage.Image = Properties.Resources.крыса; break;
+                case "Бык": ChineseZodiacImage.Image = Properties.Resources.бык; break;
+                case "Тигр": ChineseZodiacImage.Image = Properties.Resources.тигр; break;
+                case "Кролик": ChineseZodiacImage.Image = Properties.Resources.кролик; break;
+                case "Дракон": ChineseZodiacImage.Image = Properties.Resources.дракон; break;
+                case "Змея": ChineseZodiacImage.Image = Properties.Resources.змея; break;
+                case "Лошадь": ChineseZodiacImage.Image = Properties.Resources.лошадь; break;
+                case "Коза": ChineseZodiacImage.Image = Properties.Resources.коза; break;
+                case "Обезьяна": ChineseZodiacImage.Image = Properties.Resources.обезьяна; break;
+                case "Петух": ChineseZodiacImage.Image = Properties.Resources.петух; break;
+                case "Собака": ChineseZodiacImage.Image = Properties.Resources.собака; break;
+                case "Свинья": ChineseZodiacImage.Image = Properties.Resources.свинья; break;
+            }
+        }
+
+        private string GetElement(int year)
+        {
+            // Простое деление на 4 для стихий
+            int index = year % 4;
+            switch (index)
+            {
+                case 0: return "Ветер";
+                case 1: return "Огонь";
+                case 2: return "Вода";
+                default: return "Земля";
+            }
+        }
+
+        private void SetElementImage(string element)
+        {
+            switch (element)
+            {
+                case "Огонь": ElementImage.Image = Properties.Resources.огонь; break;
+                case "Вода": ElementImage.Image = Properties.Resources.вода; break;
+                case "Земля": ElementImage.Image = Properties.Resources.земля; break;
+                case "Ветер": ElementImage.Image = Properties.Resources.ветер; break;
+            }
+        }
+
+        private void SetNumerologyImage(int number)
 {
     switch (number)
     {
-        case 1: NumerologyImage.Image = Image.FromFile(@"C:\Users\stud.R213-02\Documents\11ОП Урбанская\Гороскоп\Properties\Photos\1.png"); break;
-        case 2: NumerologyImage.Image = Image.FromFile(@"C:\Users\stud.R213-02\Documents\11ОП Урбанская\Гороскоп\Properties\Photos\2.png"); break;
-        case 3: NumerologyImage.Image = Image.FromFile(@"C:\Users\stud.R213-02\Documents\11ОП Урбанская\Гороскоп\Properties\Photos\3.png"); break;
-        case 4: NumerologyImage.Image = Image.FromFile(@"C:\Users\stud.R213-02\Documents\11ОП Урбанская\Гороскоп\Properties\Photos\4.png"); break;
-        case 5: NumerologyImage.Image = Image.FromFile(@"C:\Users\stud.R213-02\Documents\11ОП Урбанская\Гороскоп\Properties\Photos\5.png"); break;
-        case 6: NumerologyImage.Image = Image.FromFile(@"C:\Users\stud.R213-02\Documents\11ОП Урбанская\Гороскоп\Properties\Photos\6.png"); break;
-        case 7: NumerologyImage.Image = Image.FromFile(@"C:\Users\stud.R213-02\Documents\11ОП Урбанская\Гороскоп\Properties\Photos\7.png"); break;
-        case 8: NumerologyImage.Image = Image.FromFile(@"C:\Users\stud.R213-02\Documents\11ОП Урбанская\Гороскоп\Properties\Photos\8.png"); break;
-        case 9: NumerologyImage.Image = Image.FromFile(@"C:\Users\stud.R213-02\Documents\11ОП Урбанская\Гороскоп\Properties\Photos\9.png"); break;
-    }
+        case 1: NumerologyImage.Image = Properties.Resources.one; break;
+        case 2: NumerologyImage.Image = Properties.Resources.two; break;
+        case 3: NumerologyImage.Image = Properties.Resources.three; break;
+        case 4: NumerologyImage.Image = Properties.Resources.four; break;
+        case 5: NumerologyImage.Image = Properties.Resources.five; break;
+        case 6: NumerologyImage.Image = Properties.Resources.six; break;
+        case 7: NumerologyImage.Image = Properties.Resources.seven; break;
+        case 8: NumerologyImage.Image = Properties.Resources.eight; break;
+        case 9: NumerologyImage.Image = Properties.Resources.nine; break;
+            }
 }
+
     }
 }
